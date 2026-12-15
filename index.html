@@ -1,63 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Moment Diary</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <h1>Game Moment Diary</h1>
-        
-        <div class="navigation">
-            <button id="trim-page-btn">Clip Creator</button>
-            <button id="diary-page-btn">My Diary</button>
-        </div>
-        
-        <!-- Trim Page Content -->
-        <div id="trim-page" class="page active">
-            <div class="upload-section">
-                <input type="file" id="video-upload" accept="video/mp4">
-                <label for="video-upload">Choose MP4 File</label>
-            </div>
-            
-            <div class="video-editor" style="display:none;">
-                <video id="video-preview" controls></video>
-                <div class="timeline-controls">
-                    <div class="timeline">
-                        <div class="progress-bar"></div>
-                        <div class="start-marker"></div>
-                        <div class="end-marker"></div>
-                    </div>
-                    <div class="time-display">
-                        <span id="start-time">00:00</span>
-                        <span id="end-time">00:00</span>
-                    </div>
-                    <button id="set-start">Set Start</button>
-                    <button id="set-end">Set End</button>
-                    <button id="preview-clip">Preview Clip</button>
-                    <button id="save-clip">Save Clip</button>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Diary Page Content -->
-        <div id="diary-page" class="page">
-            <div class="diary-upload">
-                <h2>Add New Diary Entry</h2>
-                <input type="file" id="diary-video-upload" accept="video/mp4">
-                <textarea id="diary-description" placeholder="Add your description..."></textarea>
-                <button id="save-diary-entry">Save Entry</button>
-            </div>
-            
-            <div class="diary-entries">
-                <h2>My Diary Entries</h2>
-                <div id="diary-gallery"></div>
-            </div>
-        </div>
-    </div>
-    
-    <script src="app.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TI26 · ver1.1 LR Schedule Candidates · Daily Match Statistics</title>
+<style>
+:root{--bg:#0e1319;--panel:#161d26;--panel2:#1c2532;--line:#2a3644;--tx:#cfd8e3;--dim:#7a8798;--gold:#e8b84b;--view:#4da3e8}
+*{box-sizing:border-box;margin:0;padding:0}html,body{min-height:100%}body{background:var(--bg);color:var(--tx);font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.top{position:sticky;top:0;z-index:5;padding:11px 14px;background:rgba(22,29,38,.97);border-bottom:1px solid var(--line)}.title{font-size:15px;font-weight:750}.sub{color:var(--dim);font-size:11px}
+.model{border-bottom:1px solid #3b4b5e}.model>summary{position:sticky;top:59px;z-index:4;background:#202c3a}.modelBody{background:#10161e}.day{border-top:1px solid var(--line)}.day>summary{position:sticky;top:99px;z-index:3;background:var(--panel2)}
+summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.arrow::before{content:'▶';color:var(--view);display:inline-block;transition:.15s}details[open]>summary .arrow::before{transform:rotate(90deg)}
+.count{color:var(--dim)}.modelTag{padding:2px 7px;border:1px solid #3b5570;border-radius:10px;color:#9cb9d3;font-size:10px}.modelStats,.dayStats{margin-left:auto;display:flex;gap:13px;font-size:12px;font-variant-numeric:tabular-nums}.modelStats b,.dayStats b{color:#aebed0}
+.dayViewport{overflow-x:auto;background:#11171f}.track{display:flex;align-items:stretch;width:max-content;min-height:650px}.boGroup{display:flex;flex-direction:column;border-left:2px solid #4d87b8;border-right:2px solid #4d87b8;background:#111923}.boLabel{padding:4px 9px;color:#9cb9d3;background:#172333;border-bottom:1px solid #36526c;font-size:10px;white-space:nowrap}.boMatches{display:flex;align-items:stretch;flex:1}
+.bp{width:250px;min-width:250px;background:var(--panel);border-left:1px solid var(--line);padding:8px 8px 16px}.matchMeta{color:var(--dim);font-size:10px;text-align:center;margin-bottom:5px}.accuracy{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:5px}.accItem{padding:3px 2px;border:1px solid #2a3746;border-radius:4px;background:#111821;text-align:center}.accLabel{color:var(--dim);font-size:9px;white-space:nowrap}.accValue{font-size:9px;font-weight:700;white-space:nowrap}
+.bpHead{display:grid;grid-template-columns:1fr 26px 1fr;margin-bottom:6px}.bpHead div{font-size:11px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.radN{color:#5fd08a}.direN{color:#e06060}.bprow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center}.bprow.overlap-ban{margin-top:-14px}.bprow.overlap-pick{margin-top:-20px}.bprow .no{text-align:center;color:var(--dim);font-size:10px}
+.slot{border:1px solid #33404f;border-radius:3px;background:#0b1016;cursor:pointer;position:relative;overflow:hidden;margin:0 auto}.slot.ban{width:52px;height:29px}.slot.pick{width:74px;height:41px}.slot img{width:100%;height:100%;object-fit:cover;display:block}.slot.ban img{filter:grayscale(1) brightness(.65)}.slot.ban::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e04545;font-weight:800;text-shadow:0 0 3px #000}.stageSep{text-align:center;color:#55657a;font-size:10px;line-height:1.2;margin:2px 0 0;letter-spacing:2px}
+.status{padding:24px 14px;color:var(--dim)}.status.error{color:#e08080}.dayLoading{padding:18px 14px;color:var(--dim)}#historyTip{position:fixed;display:none;width:232px;padding:7px;border:1px solid rgba(92,112,135,.8);border-radius:6px;background:rgba(14,20,28,.94);box-shadow:0 8px 24px #0008;pointer-events:none;z-index:9}#historyTip.visible{display:block}.tipRow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:5px;align-items:center;padding:2px 0;font-size:11px}.tipRow img{width:32px;height:18px;object-fit:cover;border-radius:2px}.tipName{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tipProb{color:#aebed0}.tipRow.actual{color:var(--gold);font-weight:700}.tipRow.actualExtra{margin-top:5px;padding-top:5px;border-top:1px solid #5c708766}
+@media(max-width:800px){.modelStats,.dayStats{width:100%;margin-left:0;overflow-x:auto}.model>summary{top:82px}.day>summary{top:144px}}
+.top{display:flex;align-items:center;gap:14px}.topText{min-width:0}.seedSwitch{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}.seedSwitch span{color:var(--dim);font-size:11px}.seedSwitch button{padding:5px 12px;border:1px solid #3b5570;border-radius:14px;background:#111821;color:#9cb9d3;font:inherit;font-size:12px;cursor:pointer}.section{padding:14px 14px 6px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-bottom:1px solid #3b4b5e}.seedSwitch button:hover{border-color:var(--view)}.seedSwitch button.active{background:var(--view);border-color:var(--view);color:#08111a;font-weight:750}.model>summary{top:var(--topH,59px)}.day>summary{top:calc(var(--topH,59px) + var(--modelH,40px))}@media(max-width:800px){.top{flex-wrap:wrap}.seedSwitch{margin-left:0}.model>summary{top:var(--topH,82px)}.day>summary{top:calc(var(--topH,82px) + var(--modelH,62px))}}
+#summary{border-bottom:1px solid #3b4b5e}.sumBox>summary{background:#202c3a}.sumBody{padding:12px 14px 16px;background:#10161e;overflow-x:auto}.sumNote{color:var(--dim);font-size:11px;margin:4px 0 10px;max-width:1180px}.sumTable{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.sumTable th,.sumTable td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}.sumTable th{color:var(--dim);font-weight:600;font-size:11px}.sumTable th:first-child,.sumTable td:first-child,.sumTable th:last-child,.sumTable td:last-child{text-align:left;white-space:normal}.sumTable td:first-child{min-width:300px;max-width:470px}.sumTable td:last-child{color:var(--dim);font-size:11px;max-width:430px}.sumTable tr.base td{font-weight:700}.sumTable tr.base td:last-child{font-weight:400}.sumTable .members{display:block;color:var(--dim);font-size:10.5px;font-weight:400}.crossBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 4px}.crossBar>strong{font-size:13px}.metricSwitch{display:flex;gap:6px}.metricSwitch button{padding:4px 11px;border:1px solid #3b5570;border-radius:14px;background:#111821;color:#9cb9d3;font:inherit;font-size:12px;cursor:pointer}.metricSwitch button:hover{border-color:var(--view)}.metricSwitch button.active{background:var(--view);border-color:var(--view);color:#08111a;font-weight:750}.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}.legendRamp{width:150px;height:10px;border-radius:2px;display:inline-block}.key{display:inline-flex;align-items:center;gap:6px;margin-left:10px}.keyBox{width:18px;height:12px;border-radius:2px;display:inline-block}.keyBox.own{background:#519ced;outline:2px solid var(--gold);outline-offset:1px}.keyBox.leak,.cross td.leak{background:repeating-linear-gradient(135deg,#19212b 0 5px,#242f3d 5px 7px)}.crossWrap{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}.crossCard h3{font-size:12.5px;font-weight:700;margin:6px 0 2px}.crossCard .sumNote{margin:0 0 6px;max-width:640px}.crossCard table+.sumNote{margin-top:6px}.cross{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-variant-numeric:tabular-nums}.cross th{color:var(--dim);font-weight:600;font-size:10.5px;padding:2px 6px;text-align:center;white-space:nowrap}.cross th.rowHead,.cross th.corner{text-align:right}.cross td{min-width:54px;height:30px;padding:0 4px;text-align:center;border-radius:3px;cursor:default}.cross td.leak{color:#8794a5}.cross td.own{outline:2px solid var(--gold);outline-offset:0;font-weight:750}.cross td:focus-visible{outline:2px solid var(--view);outline-offset:0}#sumTip{position:fixed;display:none;padding:7px 9px;border:1px solid rgba(92,112,135,.8);border-radius:6px;background:rgba(14,20,28,.96);box-shadow:0 8px 24px #0008;pointer-events:none;z-index:9;font-size:11.5px;max-width:300px}#sumTip b{font-size:13px}#sumTip .dim{color:var(--dim)}
+</style></head><body>
+<header class="top"><div class="topText"><div class="title">TI26 · ver1.1 · New Baseline, Ensembles and LR Schedule Candidates · Daily Statistics</div><div class="sub">league 19719 · ver1.1 First Pick/Second Pick · S&lt;constant-LR epochs&gt;_L&lt;cosine-decay epochs&gt; · every day uses the model with that day's strict cutoff (Aug 20 included) · TI-only FT uses the TI matches before the day, so on Aug 13 it is the Base · HardLimit off · no kNN · first: the new baseline (event context + 00 split, no FT; reference number = seed 3) and the ensembles of 5 / 8 / 10 models, which are the same under every seed · then the LR candidates, the constrained TI-only FT arms and the event-context models on S240_L40</div></div><div class="seedSwitch" id="seedSwitch"><span>Seed</span></div></header>
+<main><section id="summary"></section><div id="app"><div class="status">Loading match history…</div></div></main><div id="historyTip" role="tooltip"></div><div id="sumTip" role="tooltip"></div>
+<script>
+const DATA_ROOT='ti26_history_ver11_lr_candidates_data/';
+const PICK_STEPS=new Set([7,8,12,13,14,15,16,17,22,23]);
+const STAGES=new Map([[0,'Ban-1'],[7,'Pick-1'],[9,'Ban-2'],[12,'Pick-2'],[18,'Ban-3'],[22,'Pick-3']]);
+const app=document.getElementById('app'),tip=document.getElementById('historyTip'),slotHistory=new WeakMap();let heroes=[];
+function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node}
+function percent(correct,total){return total?(correct/total*100).toFixed(1)+'%':'—'}
+function appendStats(parent,s,className){const wrap=el('span',className);[['Ban',s[2],s[3]],['Pick',s[0],s[1]]].forEach(([label,c,t])=>{const item=el('span');item.append(el('b','',label),document.createTextNode(` ${c}/${t} · ${percent(c,t)}`));wrap.append(item)});const average=s[1]&&s[3]?((s[0]/s[1]+s[2]/s[3])/2*100).toFixed(1)+'%':'—';const item=el('span');item.append(el('b','','Average'),document.createTextNode(' '+average));wrap.append(item);parent.append(wrap)}
+function hero(index){return heroes[index]||[`Hero ${index}`,'']}
+function heroImage(index){const [name,file]=hero(index);if(!file)return null;const img=document.createElement('img');img.src='heroes/'+encodeURIComponent(file);img.alt=name;img.title=name;return img}
+function actionHit(action){return action[2].includes(action[0])}
+function actionStats(actions){let pc=0,pt=0,bc=0,bt=0;actions.forEach((action,step)=>{if(PICK_STEPS.has(step)){pt++;pc+=Number(actionHit(action))}else{bt++;bc+=Number(actionHit(action))}});return[pc,pt,bc,bt]}
+function accuracyItem(label,value){const item=el('div','accItem');item.append(el('div','accLabel',label),el('div','accValue',value));return item}
+function slotFor(action,step){const pick=PICK_STEPS.has(step),slot=el('div',`slot ${pick?'pick':'ban'} filled`);const img=heroImage(action[0]);if(img)slot.append(img);slotHistory.set(slot,action);return slot}
+function renderMatch(match){const [id,radiant,dire,actions]=match,card=el('article','bp');card.append(el('div','matchMeta',`Match ${id}`));const stats=actionStats(actions),accuracy=el('div','accuracy');accuracy.append(accuracyItem('Pick Top 5',`${stats[0]}/${stats[1]} · ${percent(stats[0],stats[1])}`),accuracyItem('Ban Top 5',`${stats[2]}/${stats[3]} · ${percent(stats[2],stats[3])}`),accuracyItem('Average',((stats[0]/stats[1]+stats[2]/stats[3])/2*100).toFixed(1)+'%'));card.append(accuracy);const head=el('div','bpHead'),left=el('div','radN',radiant),right=el('div','direN',dire);left.title=radiant;right.title=dire;head.append(left,el('div'),right);card.append(head);const rows=el('div','bpRows');actions.forEach((action,step)=>{if(STAGES.has(step))rows.append(el('div','stageSep',STAGES.get(step)));const row=el('div','bprow');if(step>0&&STAGES.get(step)===undefined&&actions[step-1][1]!==action[1])row.classList.add(PICK_STEPS.has(step-1)?'overlap-pick':'overlap-ban');const a=action[1]===0?slotFor(action,step):null,b=action[1]===1?slotFor(action,step):null;const lc=el('div'),rc=el('div');if(a)lc.append(a);if(b)rc.append(b);row.append(lc,el('div','no',String(step+1)),rc);rows.append(row)});card.append(rows);return card}
+function renderPayload(payload){const track=el('section','track');payload.g.forEach(([label,matches])=>{const group=el('section','boGroup'),count=matches.length===1?'1 match':`${matches.length} matches`;group.append(el('div','boLabel',`${label} · ${count}`));const cards=el('div','boMatches');matches.forEach(match=>cards.append(renderMatch(match)));group.append(cards);track.append(group)});return track}
+async function loadDay(details,meta){if(details.dataset.state==='loading'||details.dataset.state==='loaded')return;details.dataset.state='loading';const viewport=details.querySelector('.dayViewport');viewport.replaceChildren(el('div','dayLoading','Loading…'));try{const response=await fetch(DATA_ROOT+meta.file);if(!response.ok)throw new Error(`${response.status} ${response.statusText}`);const payload=await response.json();if(payload.v!==1||!Array.isArray(payload.g))throw new Error('Unsupported data format');viewport.replaceChildren(renderPayload(payload));details.dataset.state='loaded'}catch(error){details.dataset.state='error';viewport.replaceChildren(el('div','status error',`Unable to load ${meta.file}: ${error.message}`))}}
+function dayNode(meta,open){const details=el('details','day');details.open=open;const summary=document.createElement('summary');summary.append(el('span','arrow'),el('strong','',meta.day),el('span','count',`${meta.matches} ${meta.matches===1?'match':'matches'}`),el('span','modelTag',meta.label));appendStats(summary,meta.stats,'dayStats');details.append(summary,el('div','dayViewport'));details.addEventListener('toggle',()=>{if(details.open)loadDay(details,meta)});if(open)queueMicrotask(()=>loadDay(details,meta));return details}
+function modelNode(model,index){const details=el('details','model');details.open=index===0;const summary=el('summary','modelSummary');summary.append(el('span','arrow'),el('strong','',model.label),el('span','count',`${model.days.length} ${model.days.length===1?'day':'days'}`));appendStats(summary,model.stats,'modelStats');const body=el('div','modelBody');model.days.forEach((day,dayIndex)=>body.append(dayNode(day,index===0&&dayIndex===0)));details.append(summary,body);return details}
+function tipRow(index,probability,actual,extra=false){const row=el('div','tipRow'+(index===actual?' actual':'')+(extra?' actualExtra':'')),img=heroImage(index),name=el('span','tipName',hero(index)[0]+(index===actual?' ✓':'')),prob=el('span','tipProb',probability==null?'—':(probability*100).toFixed(1)+'%');if(img)row.append(img);else row.append(el('span'));row.append(name,prob);return row}
+function showTip(slot){const action=slotHistory.get(slot);if(!action)return;const [actual,,top5,probabilities,rank,actualProbability]=action;tip.replaceChildren();top5.forEach((index,i)=>tip.append(tipRow(index,probabilities[i],actual)));if(!top5.includes(actual)){const row=tipRow(actual,actualProbability,actual,true);row.querySelector('.tipName').textContent=hero(actual)[0]+(rank==null?' (outside Top 5)':` (rank ${rank})`);tip.append(row)}tip.classList.add('visible');const r=slot.getBoundingClientRect();tip.style.left=Math.min(innerWidth-240,r.right+10)+'px';tip.style.top=Math.max(8,Math.min(innerHeight-tip.offsetHeight-8,r.top))+'px'}
+document.addEventListener('mouseover',event=>{const slot=event.target.closest('.slot');if(slot)showTip(slot)});document.addEventListener('mouseout',event=>{if(event.target.closest('.slot'))tip.classList.remove('visible')});
+let seedData=[],currentSeed=null;const seedSwitch=document.getElementById('seedSwitch'),topBar=document.querySelector('.top');
+function seedFromHash(){const m=/seed=(\d+)/.exec(location.hash),wanted=m?Number(m[1]):null;return seedData.some(s=>s.seed===wanted)?wanted:seedData[0].seed}
+function openState(){return[...app.querySelectorAll(':scope>details.model')].map(model=>({open:model.open,days:[...model.querySelectorAll('details.day')].filter(day=>day.open).map(day=>day.querySelector('summary strong').textContent)}))}
+function syncOffsets(){const root=document.documentElement.style,first=app.querySelector('.model>summary');root.setProperty('--topH',topBar.offsetHeight+'px');if(first)root.setProperty('--modelH',first.offsetHeight+'px')}
+function showSeed(seed){const entry=seedData.find(s=>s.seed===seed);if(!entry)return;const state=currentSeed===null?null:openState();currentSeed=seed;const nodes=[];let section=null;entry.models.forEach((model,i)=>{if(model.section&&model.section!==section){section=model.section;nodes.push(el('div','section',section))}nodes.push(modelNode(model,i))});app.replaceChildren(...nodes);if(state)[...app.querySelectorAll(':scope>details.model')].forEach((model,i)=>{const s=state[i];if(!s)return;model.open=s.open;model.querySelectorAll('details.day').forEach(day=>{day.open=s.days.includes(day.querySelector('summary strong').textContent)})});seedSwitch.querySelectorAll('button').forEach(button=>button.classList.toggle('active',Number(button.dataset.seed)===seed));document.title=`TI26 · ver1.1 LR Schedule Candidates · Seed ${seed}`;if(location.hash!==`#seed=${seed}`)history.replaceState(null,'',`#seed=${seed}`);syncOffsets()}
+function buildSeedSwitch(){seedData.forEach(entry=>{const button=el('button','',String(entry.seed));button.type='button';button.dataset.seed=entry.seed;button.title=`Show the models trained with seed ${entry.seed}`;button.addEventListener('click',()=>showSeed(entry.seed));seedSwitch.append(button)})}
+addEventListener('hashchange',()=>{if(seedData.length){const seed=seedFromHash();if(seed!==currentSeed)showSeed(seed)}});addEventListener('resize',syncOffsets);
+const SUMMARY_NOTE="context = S240_L40 + event context, baseline split, Base + TI-only FT (§39) · context+00 = the same input with the 00 split, Base without FT (§45; one such model is the new baseline) · 00-split = S240_L40 with the 00 split and no context, Base + TI-only FT (§44, §46). 00 split: the internal test and validation sets are pooled back into training, 280 epochs fixed, last epoch. An ensemble is the equal-weight average of its members’ probabilities. The splits of 5 / 8 / 10 models and, where a row says so, the seeds were chosen on these same 148 matches; the spread column gives every seed and every concrete ensemble.",CROSS_NOTE="A cell: the model(s) trained for the column day (data strictly before that day) on the matches of the row day. The inputs are those of the match day (player profiles and event context as of that day); only the weights change. On the outlined diagonal every day uses its own model. Below it the model is stale. Above it (hatched, *) the model was trained on those matches, so the number is not a score.";
+const summaryBox=document.getElementById('summary'),sumTip=document.getElementById('sumTip'),crossInfo=new WeakMap();
+const RAMP=['#0e3d7e','#0f4a96','#1757ac','#1b64be','#2370cd','#257de0','#338ced','#519ced','#6aabf1','#84b9f3','#9dc8f7','#b6d5f8','#cce3fd'];
+const METRICS=[['s05','S0.5'],['pick','Pick@5'],['ban','Ban@5']],INK_LIGHT='#f4f7fa',INK_DARK='#0b1016';let summaryData=null,crossMetric='s05';
+function hexRgb(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
+function rampRgb(t){const x=Math.max(0,Math.min(1,t))*(RAMP.length-1),i=Math.min(RAMP.length-2,Math.floor(x)),f=x-i,a=hexRgb(RAMP[i]),b=hexRgb(RAMP[i+1]);return a.map((v,k)=>Math.round(v+(b[k]-v)*f))}
+function relLum(rgb){const[r,g,b]=rgb.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b}
+function inkOn(rgb){const L=relLum(rgb)+.05;return(relLum(hexRgb(INK_LIGHT))+.05)/L>=L/(relLum(hexRgb(INK_DARK))+.05)?INK_LIGHT:INK_DARK}
+function dayShort(d){return({'07':'Jul','08':'Aug'}[d.slice(5,7)]||d.slice(5,7))+' '+Number(d.slice(8))}
+function num(v){return v.toFixed(2)}
+function signed(v){return(v>=0?'+':'−')+Math.abs(v).toFixed(2)}
+function scoreTable(s){const table=el('table','sumTable'),head=el('tr'),b=s.baseline,fl=s.family_label;['Model','Models','S0.5','Pick@5','Ban@5','vs new baseline','Spread'].forEach(h=>head.append(el('th','',h)));table.append(head);
+const row=(cls,label,sub,n,sc,delta,spread)=>{const tr=el('tr',cls),first=el('td');first.append(document.createTextNode(label));if(sub)first.append(el('span','members',sub));tr.append(first,el('td','',String(n)),el('td','',num(sc.s05)),el('td','',num(sc.pick)),el('td','',num(sc.ban)),el('td','',delta===null?'—':signed(delta)),el('td','',spread||''));table.append(tr)};
+row('base',`New baseline · seed ${b.seed}`,b.label,1,b,null,`5 seeds: ${b.seeds.map(r=>num(r.s05)).join(' / ')} · mean ${num(b.mean.s05)} · seed ${b.seed} is the highest of the five`);
+row('','Same configuration, mean of 5 seeds','',1,b.mean,b.mean.s05-b.s05,`standard deviation across seeds ${num(b.std)}`);
+s.ensembles.slice().sort((x,y)=>x.size-y.size).forEach(e=>{const m=e.members;row('',`Ensemble of ${e.size}`,`${e.recipe} — ${fl.ctx} seeds ${m.ctx.join(', ')} · ${fl.ctx00} seeds ${m.ctx00.join(', ')} · ${fl.noval} seeds ${m.noval.join(', ')}`,e.size,e,e.s05-b.s05,`${e.combinations} concrete ensembles of this split: mean ${num(e.mean)} · ${num(e.min)}–${num(e.max)} · shown: ${e.rule}`)});
+row('','Previous baseline',s.previous_baseline.label,1,s.previous_baseline,s.previous_baseline.s05-b.s05,'');return table}
+function crossDomain(){let lo=Infinity,hi=-Infinity;summaryData.cross.forEach(t=>t.days.forEach(y=>t.days.forEach(x=>{const c=t.table[y][x];if(!c.leak){lo=Math.min(lo,c[crossMetric]);hi=Math.max(hi,c[crossMetric])}})));return[Math.floor(lo),Math.ceil(hi)]}
+function crossTable(t,domain){const card=el('div','crossCard'),own=t.eight_days_own_model;card.append(el('h3','',t.title),el('div','sumNote',`eight days, every day with its own model: S0.5 ${num(own.s05)} · Pick@5 ${num(own.pick)} · Ban@5 ${num(own.ban)}`));
+const table=el('table','cross'),head=el('tr');head.append(el('th','corner','matches of ↓ · model of →'));t.days.forEach(x=>head.append(el('th','',dayShort(x))));table.append(head);
+t.days.forEach((y,yi)=>{const tr=el('tr');tr.append(el('th','rowHead',`${dayShort(y)} · ${t.matches[y]} matches`));t.days.forEach((x,xi)=>{const c=t.table[y][x],cell=el('td','',num(c[crossMetric])+(c.leak?'*':''));cell.tabIndex=0;
+if(c.leak)cell.className='leak';else{const rgb=rampRgb((c[crossMetric]-domain[0])/(domain[1]-domain[0]));cell.style.background=`rgb(${rgb.join(',')})`;cell.style.color=inkOn(rgb);if(xi===yi)cell.classList.add('own')}
+crossInfo.set(cell,{t,x,y,c,age:yi-xi});tr.append(cell)});table.append(tr)});card.append(table);
+const ages=t.days.map((_,k)=>{const v=[];for(let i=0;i+k<t.days.length;i++)v.push(t.table[t.days[i+k]][t.days[i]][crossMetric]);return v.reduce((a,c)=>a+c,0)/v.length});
+card.append(el('div','sumNote','mean by age of the model in match days (unweighted over the cells of that age): '+ages.map((v,k)=>`${k} → ${v.toFixed(1)}`).join(' · ')));return card}
+function showSumTip(cell){const info=crossInfo.get(cell);if(!info)return;const{t,x,y,c,age}=info,head=el('div');head.append(el('b','',num(c[crossMetric])),document.createTextNode(' '+METRICS.find(m=>m[0]===crossMetric)[1]));
+sumTip.replaceChildren(head,el('div','',`model of ${dayShort(x)} on the ${t.matches[y]} matches of ${dayShort(y)}`),el('div','dim',`S0.5 ${num(c.s05)} · Pick@5 ${num(c.pick)} · Ban@5 ${num(c.ban)}`),el('div','dim',c.leak?'not a score: this model was trained on these matches':age===0?'the day’s own model (the ordinary score)':`the model is ${age} match day${age===1?'':'s'} old`));
+sumTip.style.display='block';const r=cell.getBoundingClientRect(),top=r.top-sumTip.offsetHeight-8;sumTip.style.left=Math.max(8,Math.min(innerWidth-sumTip.offsetWidth-8,r.left+r.width/2-sumTip.offsetWidth/2))+'px';sumTip.style.top=(top<8?r.bottom+8:top)+'px'}
+function hideSumTip(){sumTip.style.display='none'}
+summaryBox.addEventListener('pointerover',event=>{const cell=event.target.closest('table.cross td');if(cell)showSumTip(cell)});summaryBox.addEventListener('pointerout',event=>{if(event.target.closest('table.cross td'))hideSumTip()});
+summaryBox.addEventListener('focusin',event=>{const cell=event.target.closest('table.cross td');if(cell)showSumTip(cell)});summaryBox.addEventListener('focusout',hideSumTip);
+function renderCross(){const domain=crossDomain(),legend=document.getElementById('crossLegend'),ramp=el('span','legendRamp'),k1=el('span','key'),k2=el('span','key');ramp.style.background=`linear-gradient(90deg,${RAMP.join(',')})`;
+k1.append(el('span','keyBox own'),document.createTextNode('the day’s own model'));k2.append(el('span','keyBox leak'),document.createTextNode('* trained on that day’s matches — not a score'));
+legend.replaceChildren(document.createTextNode(String(domain[0])),ramp,document.createTextNode(String(domain[1])),k1,k2);
+document.getElementById('crossHolder').replaceChildren(...summaryData.cross.map(t=>crossTable(t,domain)));document.querySelectorAll('#metricSwitch button').forEach(button=>button.classList.toggle('active',button.dataset.metric===crossMetric))}
+function renderSummary(s){summaryData=s;const box=el('details','sumBox'),head=document.createElement('summary'),body=el('div','sumBody'),bar=el('div','crossBar'),sw=el('div','metricSwitch'),legend=el('div','legend'),holder=el('div','crossWrap');box.open=true;
+head.append(el('span','arrow'),el('strong','','Summary · new baseline and ensembles of 5 / 8 / 10 models'),el('span','count',s.metric));body.append(scoreTable(s),el('div','sumNote',SUMMARY_NOTE));
+sw.id='metricSwitch';legend.id='crossLegend';holder.id='crossHolder';METRICS.forEach(([key,label])=>{const button=el('button','',label);button.type='button';button.dataset.metric=key;button.addEventListener('click',()=>{crossMetric=key;renderCross()});sw.append(button)});
+bar.append(el('strong','','Match day × day model'),sw,legend);body.append(bar,el('div','sumNote',CROSS_NOTE),holder,el('div','sumNote',`summary generated ${s.generated_et}`));box.append(head,body);summaryBox.replaceChildren(box);renderCross();syncOffsets()}
+fetch(DATA_ROOT+'summary.json').then(response=>{if(!response.ok)throw new Error(`${response.status} ${response.statusText}`);return response.json()}).then(renderSummary).catch(error=>{summaryBox.replaceChildren(el('div','status error',`Unable to load the summary: ${error.message}`))});
+fetch(DATA_ROOT+'manifest.json').then(response=>{if(!response.ok)throw new Error(`${response.status} ${response.statusText}`);return response.json()}).then(manifest=>{if(manifest.version!==1)throw new Error('Unsupported manifest format');heroes=manifest.heroes;seedData=manifest.seeds;buildSeedSwitch();showSeed(seedFromHash())}).catch(error=>{app.replaceChildren(el('div','status error',`Unable to load match history: ${error.message}. Serve this folder over HTTP instead of opening the file directly.`))});
+</script></body></html>
